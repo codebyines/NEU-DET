@@ -1,7 +1,11 @@
 numpy
+pandas
 opencv-python
 scikit-image
 scikit-learn
 matplotlib
 seaborn
-pathlib
+xgboost
+lightgbm
+jupyter
+notebook

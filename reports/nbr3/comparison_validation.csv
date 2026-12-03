@@ -1,0 +1,8 @@
+Model,Accuracy,Precision,Recall,F1-Score,Training Time (s)
+Random Forest (HOG/LBP),0.8556,0.8702,0.8556,0.852,0.8583
+Bagging (HOG/LBP),0.8667,0.8739,0.8667,0.8665,8.2872
+XGBoost (HOG/LBP),0.8926,0.8954,0.8926,0.8922,4.0882
+XGBoost (Autoencodeur),0.8111,0.8236,0.8111,0.8101,7.0598
+XGBoost (DINO),0.9926,0.9927,0.9926,0.9926,10.2929
+Gradient Boosting (All Features),0.9778,0.978,0.9778,0.9779,348.447
+🏆 STACKING (5-Fold OOF),0.9963,0.9964,0.9963,0.9963,57.6333

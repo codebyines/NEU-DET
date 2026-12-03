@@ -1,0 +1,8 @@
+Modèle,Accuracy Val,Accuracy Test,F1-macro Val,F1-macro Test
+Random Forest (HOG/LBP),0.8556,0.8556,0.852,0.8522
+Bagging (HOG/LBP),0.8667,0.8444,0.8665,0.8428
+XGBoost (HOG/LBP),0.8926,0.8704,0.8922,0.8698
+XGBoost (AE),0.8111,0.8148,0.8101,0.812
+XGBoost (DINO),0.9926,0.9963,0.9926,0.9963
+Gradient Boosting (All),0.9778,0.9778,0.9779,0.9777
+🏆 STACKING (OOF),0.9741,0.9889,0.974,0.9889
