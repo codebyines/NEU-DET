@@ -1,0 +1,123 @@
+{
+  "validation": [
+    {
+      "Model": "Random Forest (HOG/LBP)",
+      "Accuracy": 0.8555555555555555,
+      "Precision": 0.8702161815668349,
+      "Recall": 0.8555555555555555,
+      "F1-Score": 0.851961075682822,
+      "Training Time (s)": 0.858299732208252
+    },
+    {
+      "Model": "Bagging (HOG/LBP)",
+      "Accuracy": 0.8666666666666667,
+      "Precision": 0.873935463558105,
+      "Recall": 0.8666666666666667,
+      "F1-Score": 0.8664808534658833,
+      "Training Time (s)": 8.287238836288452
+    },
+    {
+      "Model": "XGBoost (HOG/LBP)",
+      "Accuracy": 0.8925925925925926,
+      "Precision": 0.8953751919779794,
+      "Recall": 0.8925925925925925,
+      "F1-Score": 0.8921726637850073,
+      "Training Time (s)": 4.088202953338623
+    },
+    {
+      "Model": "XGBoost (Autoencodeur)",
+      "Accuracy": 0.8111111111111111,
+      "Precision": 0.8236349161392154,
+      "Recall": 0.8111111111111112,
+      "F1-Score": 0.8101443936231761,
+      "Training Time (s)": 7.0597546100616455
+    },
+    {
+      "Model": "XGBoost (DINO)",
+      "Accuracy": 0.9925925925925926,
+      "Precision": 0.9926731078904991,
+      "Recall": 0.9925925925925926,
+      "F1-Score": 0.9925921352887644,
+      "Training Time (s)": 10.292919635772705
+    },
+    {
+      "Model": "Gradient Boosting (All Features)",
+      "Accuracy": 0.9777777777777777,
+      "Precision": 0.9780193236714977,
+      "Recall": 0.9777777777777779,
+      "F1-Score": 0.9778587205553498,
+      "Training Time (s)": 348.44700932502747
+    },
+    {
+      "Model": "\ud83c\udfc6 STACKING (5-Fold OOF)",
+      "Accuracy": 0.9962962962962963,
+      "Precision": 0.9963768115942028,
+      "Recall": 0.9962962962962963,
+      "F1-Score": 0.9962958389924682,
+      "Training Time (s)": 57.633302211761475
+    }
+  ],
+  "test": [
+    {
+      "Model": "Random Forest (HOG/LBP)",
+      "Accuracy": 0.8555555555555555,
+      "Precision": 0.8576031159364493,
+      "Recall": 0.8555555555555555,
+      "F1-Score": 0.8521852503748404,
+      "Training Time (s)": 0.858299732208252
+    },
+    {
+      "Model": "Bagging (HOG/LBP)",
+      "Accuracy": 0.8444444444444444,
+      "Precision": 0.8455103849138227,
+      "Recall": 0.8444444444444444,
+      "F1-Score": 0.8428314522976362,
+      "Training Time (s)": 8.287238836288452
+    },
+    {
+      "Model": "XGBoost (HOG/LBP)",
+      "Accuracy": 0.8703703703703703,
+      "Precision": 0.869995830084727,
+      "Recall": 0.8703703703703702,
+      "F1-Score": 0.8697714748270866,
+      "Training Time (s)": 4.088202953338623
+    },
+    {
+      "Model": "XGBoost (Autoencodeur)",
+      "Accuracy": 0.8148148148148148,
+      "Precision": 0.822694723674339,
+      "Recall": 0.8148148148148148,
+      "F1-Score": 0.8119897498565769,
+      "Training Time (s)": 7.0597546100616455
+    },
+    {
+      "Model": "XGBoost (DINO)",
+      "Accuracy": 0.9962962962962963,
+      "Precision": 0.9963768115942028,
+      "Recall": 0.9962962962962963,
+      "F1-Score": 0.9962958389924682,
+      "Training Time (s)": 10.292919635772705
+    },
+    {
+      "Model": "Gradient Boosting (All Features)",
+      "Accuracy": 0.9777777777777777,
+      "Precision": 0.9781735019015315,
+      "Recall": 0.9777777777777779,
+      "F1-Score": 0.9776870722148083,
+      "Training Time (s)": 348.44700932502747
+    },
+    {
+      "Model": "\ud83c\udfc6 STACKING (5-Fold OOF)",
+      "Accuracy": 0.9962962962962963,
+      "Precision": 0.9963768115942028,
+      "Recall": 0.9962962962962963,
+      "F1-Score": 0.9962958389924682,
+      "Training Time (s)": 57.633302211761475
+    }
+  ],
+  "best_model": {
+    "name": "XGBoost (DINO)",
+    "accuracy": 0.9963,
+    "f1_score": 0.9963
+  }
+}
