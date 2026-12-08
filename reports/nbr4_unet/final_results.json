@@ -1,0 +1,38 @@
+{
+  "dataset": "NEU-DET",
+  "split_csv": "/kaggle/input/datasets/lynabouharoun/neu-det-resnet-data/NEU-DET-ResNet-Data-Corrected/data/neu_det_splits.csv",
+  "split_counts": {
+    "train": 1260,
+    "test": 270,
+    "val": 269
+  },
+  "class_names": [
+    "background",
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "class_to_id": {
+    "crazing": 1,
+    "inclusion": 2,
+    "patches": 3,
+    "pitted_surface": 4,
+    "rolled-in_scale": 5,
+    "scratches": 6
+  },
+  "ignore_index": 255,
+  "architecture": "Compact U-Net with GroupNorm",
+  "input_channels": 1,
+  "output_channels": 7,
+  "trainable_parameters": 7762663,
+  "epochs_completed": 40,
+  "training_seconds": 885.636881351471,
+  "best_checkpoint_epoch": 39,
+  "best_validation_loss": 0.3253698865277173,
+  "test_results_file": "test_results.json",
+  "annotation_note": "All XML bounding boxes converted to rectangular pseudo-masks; different-class overlaps set to ignore label 255.",
+  "scientific_limitation": "Metrics quantify agreement with box-derived pseudo-masks, not genuine pixel-level segmentation ground truth."
+}
