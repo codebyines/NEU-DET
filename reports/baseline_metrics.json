@@ -1,7 +1,7 @@
 {
   "model": "SVM (RBF)",
   "val_accuracy_svm": 0.863,
-  "val_accuracy_knn": 0.5481,
+  "val_accuracy_knn": 0.7704,
   "test_accuracy": 0.8556,
   "test_f1_macro": 0.8524,
   "classes": [
@@ -61,5 +61,9 @@
       0,
       35
     ]
-  ]
+  ],
+  "knn_space": "PCA 150 (meme espace que le SVM)",
+  "knn_best_k": 5,
+  "test_accuracy_knn": 0.7222,
+  "val_accuracy_knn_sans_pca_20762d": 0.5481
 }
