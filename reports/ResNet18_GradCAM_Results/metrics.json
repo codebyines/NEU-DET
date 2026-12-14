@@ -1,0 +1,13 @@
+{
+    "validation_accuracy": 1.0,
+    "best_validation_accuracy_during_training": 1.0,
+    "epochs_run": 20,
+    "class_names": [
+        "crazing",
+        "inclusion",
+        "patches",
+        "pitted_surface",
+        "rolled-in_scale",
+        "scratches"
+    ]
+}
