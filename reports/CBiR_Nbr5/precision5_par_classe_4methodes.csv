@@ -1,7 +1,0 @@
-,ResNet50 (ImageNet),DINO,Autoencodeur,HOG+LBP
-crazing,1.0,1.0,0.3556,0.7644
-inclusion,0.9911,1.0,0.6133,0.5911
-patches,1.0,1.0,0.4667,0.4889
-pitted_surface,0.9911,1.0,0.8533,0.8267
-rolled-in_scale,1.0,1.0,0.6178,1.0
-scratches,0.9689,0.9822,0.4578,0.8622
