@@ -25,6 +25,7 @@ Projet du module **Pattern Recognition** (Master 2 I2A, UMBB) : un pipeline comp
 | Ensembles | Stacking 5-fold out-of-fold | Accuracy 99,63 % | `reports/comparison_test.csv` |
 | Détection | YOLOv8 | mAP50 0,777 · mAP50-95 0,461 | `reports/YOLO_Results/` |
 | Segmentation | U-Net (pseudo-masques issus des boîtes) | IoU 0,659 · Dice 0,790 | `reports/nbr4_unet/` |
+| Recherche d'images | CBIR (DINO / ResNet-50 / HOG+LBP / AE) | P@1 1,000 · 0,996 · 0,796 · 0,670 | `reports/CBiR_nbr5/` |
 | Explicabilité | ResNet-18 + Grad-CAM | Accuracy 100 % (validation) | `reports/ResNet18_GradCAM_Results/` |
 
 ## Challenges et limites
@@ -48,6 +49,7 @@ Projet du module **Pattern Recognition** (Master 2 I2A, UMBB) : un pipeline comp
 | `notebooks/nbr4-yolov8-experiment.ipynb` | Nbr4 | Détection YOLOv8 | Kaggle (GPU) |
 | `notebooks/neu-det-unet-semantic-segmentation.ipynb` | Nbr4 | Segmentation U-Net | Kaggle (GPU) |
 | `notebooks/nbr4_ResNet18_GradCAM.ipynb` | Nbr4 | ResNet-18 et cartes Grad-CAM | Kaggle (GPU) |
+| `notebooks/CBiR_NBR5 .ipynb` | Nbr5 | Recherche d'images par le contenu (CBIR) | GPU conseillé (CPU possible) |
 
 - `data/` : images brutes, split, features partagées (`features_nbr1/` HOG+LBP, `features_nbr2/` AE et DINO, dans le même ordre que le split).
 - `src/` : `data_loader.py` (chargement du split), `ensembles.py` (fonctions d'ensembles).
