@@ -1,0 +1,5 @@
+Features,cityblock,cosine,euclidean
+Autoencodeur,0.4867,0.5607,0.5126
+DINO,0.997,0.997,0.997
+HOG+LBP,0.5289,0.7556,0.6689
+ResNet50 (ImageNet),0.9867,0.9919,0.9896

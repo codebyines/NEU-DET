@@ -1,0 +1,13 @@
+Features,Requête,Résultats de,Part du top-5
+Autoencodeur,crazing,pitted_surface,0.493
+Autoencodeur,scratches,inclusion,0.418
+Autoencodeur,inclusion,pitted_surface,0.222
+DINO,scratches,inclusion,0.018
+DINO,scratches,crazing,0.0
+DINO,rolled-in_scale,scratches,0.0
+HOG+LBP,inclusion,scratches,0.36
+HOG+LBP,patches,pitted_surface,0.342
+HOG+LBP,patches,crazing,0.142
+ResNet50 (ImageNet),scratches,inclusion,0.031
+ResNet50 (ImageNet),inclusion,pitted_surface,0.004
+ResNet50 (ImageNet),pitted_surface,crazing,0.004
