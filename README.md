@@ -19,11 +19,13 @@ Projet du module **Pattern Recognition** (Master 2 I2A, UMBB) : un pipeline comp
 | Baseline | HOG + LBP (PCA 150) + KNN (K = 5) | Accuracy 72,2 % | idem |
 | Représentations apprises | Autoencodeur 128D, linear probing | Accuracy 57,4 % (SVM RBF : 83,7 %) | `reports/nbr2/` |
 | Représentations apprises | DINO ViT-S/8, linear probing | Accuracy 100 % | `reports/nbr2/` |
+| Robustesse | DINO sur images de test dégradées (flou, bruit, assombrissement) | Accuracy 79,63 % | `notebooks/neu-det-autoencoder-dino-nbr2.ipynb` |
 | Représentations apprises | ResNet-50 gelé / fine-tuné | 98,15 % / 100 % | `reports/nbr4_resnet50/` |
 | Ensembles | Random Forest / Bagging (HOG/LBP) | 85,56 % / 84,44 % (score OOB 85,56 % / 85,08 %) | `reports/README.md` |
 | Ensembles | XGBoost sur HOG/LBP · AE · DINO | 87,04 % · 81,48 % · 99,63 % | `reports/comparison_test.csv` |
 | Ensembles | Stacking 5-fold out-of-fold | Accuracy 99,63 % | `reports/comparison_test.csv` |
-| Détection | YOLOv8 | mAP50 0,777 · mAP50-95 0,461 | `reports/YOLO_Results/` |
+| CBIR | Recherche par similarité cosinus (requêtes test, galerie train) | P@5 : DINO 0,997 · ResNet-50 0,992 · HOG+LBP 0,756 · AE 0,561 | `reports/CBiR_nbr5/` |
+| Détection | YOLOv8n | mAP50 0,777 · mAP50-95 0,461 | `reports/YOLO_Results/` |
 | Segmentation | U-Net (pseudo-masques issus des boîtes) | IoU 0,659 · Dice 0,790 | `reports/nbr4_unet/` |
 | Explicabilité | ResNet-18 + Grad-CAM | Accuracy 100 % (validation) | `reports/ResNet18_GradCAM_Results/` |
 
@@ -33,6 +35,9 @@ Projet du module **Pattern Recognition** (Master 2 I2A, UMBB) : un pipeline comp
 - **Localisation difficile** : crazing est bien classé mais mal localisé (AP50 0,44 avec YOLOv8, IoU 0,54 avec le U-Net), car ses fissures sont diffuses.
 - **Pas de vrais masques** : NEU-DET ne fournit que des boîtes ; le U-Net apprend sur des pseudo-masques rectangulaires, donc ses scores mesurent l'accord avec ces rectangles.
 - **Plafond de la classification** : avec DINO, le stacking égale XGBoost sans le dépasser.
+- **Robustesse** : DINO passe de 100 % à 79,63 % sur des images de test dégradées ; le modèle n'est pas invariant aux conditions d'acquisition.
+- **Doublon dans le dataset d'origine** : `patches_105.jpg` (validation) est identique à `patches_101.jpg` (train). Le test n'est pas touché ; ResNet-50 et U-Net ont utilisé une variante du split sans ce doublon (269 images de validation).
+- **Saturation** : avec 270 images de test, une erreur vaut 0,37 point ; l'écart entre 99,63 % et 100 % n'est pas significatif.
 - **Grad-CAM** n'est évalué qu'en validation.
 
 ## Organisation du dépôt
@@ -44,6 +49,7 @@ Projet du module **Pattern Recognition** (Master 2 I2A, UMBB) : un pipeline comp
 | `notebooks/nbr2-comparaison-representations.ipynb` | Nbr2 | Linear probing, SVM, KNN, silhouette, t-SNE | Local (CPU) |
 | `notebooks/05_ensembles_nbr3.ipynb` | Nbr3 | Random Forest, Bagging (OOB), XGBoost, Gradient Boosting | Local (CPU) |
 | `run_complete_nbr3_experiments.py` | Nbr3 | Expériences complètes Nbr3, dont le **stacking 5-fold out-of-fold** officiel | Local (CPU) |
+| `notebooks/CBiR_NBR5.ipynb` | Nbr5 | CBIR : 4 représentations, P@k, mAP, ablation des distances, pires requêtes | Local (CPU) |
 | `notebooks/nbr4-resnet50-two-experiments-kaggle-1.ipynb` | Nbr4 | ResNet-50 gelé vs fine-tuné | Kaggle (GPU) |
 | `notebooks/nbr4-yolov8-experiment.ipynb` | Nbr4 | Détection YOLOv8 | Kaggle (GPU) |
 | `notebooks/neu-det-unet-semantic-segmentation.ipynb` | Nbr4 | Segmentation U-Net | Kaggle (GPU) |
@@ -63,4 +69,4 @@ python run_complete_nbr3_experiments.py   # ensembles + stacking out-of-fold
 
 - Seed fixe partout (`SEED = 42`).
 - Les notebooks marqués Kaggle (GPU) attendent le dataset monté dans `/kaggle/input/` : adapter le chemin en tête de notebook pour une exécution locale.
-- Les notebooks Nbr3 et la comparaison Nbr2 relisent les features déjà calculées dans `data/features_nbr1/` et `data/features_nbr2/`, sans GPU.
+- Les notebooks Nbr3, le CBIR et la comparaison Nbr2 relisent les features déjà calculées dans `data/features_nbr1/` et `data/features_nbr2/`, sans GPU.
