@@ -9,3 +9,9 @@ xgboost
 lightgbm
 jupyter
 notebook
+torch
+torchvision
+ultralytics
+tqdm
+pillow
+pyyaml
